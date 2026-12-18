@@ -1,0 +1,29 @@
+services:
+  vllm:
+    image: vllm/vllm-openai
+    container_name: msi-reqpair
+    ports:
+      - "8888:8000"
+
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - ../models:/models          # 新增：把宿主机 models 挂到容器 /models
+      - ../outputs:/outputs  
+
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+
+    command: >
+      --model ../models/Qwen3-8B 
+      --enable-lora
+      --lora-modules msi-repair=../outputs/msi-repair-qwen3-8b
+      --max-lora-rank 16
+      --max-model-len 4096
+      --gpu-memory-utilization 0.85
+      --trust-remote-code

@@ -1,0 +1,19 @@
+[project]
+name = "llm-finetune"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "bitsandbytes>=0.50.2",
+    "datasets>4.5.0,<5.0.0",
+    "unsloth>=2026.11.12",
+    "unsloth-zoo>=2026.11.12",
+    "xformers>=0.0.33.post2",
+    "torchao==0.14.0",
+    "scikit-learn>=1.9.1",
+    "numpy>=2.4.6",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
